@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz 14 de Febrero uwu </title>
+  <button id="btnMusica" class="boton-musica" onclick="iniciarMusica()">
+  Tócame ;)
+</button>
+
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    .gatito-flores {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 4;
+}
+
+.gatito-flores img {
+  width: 140px;   /* ajustá el tamaño acá */
+  height: auto;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+}
+
+  .boton-musica {
+  position: absolute;
+  top: calc(50% + 80px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 28px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 40px;
+  background: #e63946;
+  color: white;
+  cursor: pointer;
+  animation: palpitar 1.4s infinite;
+  z-index: 10; /* 👈 ESTO ES LA CLAVE */
+}
+
+
+@keyframes palpitar {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+
+    
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background-image: url("fondodym.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 
+    { font-family: 'Great Vibes', cursive;
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #eea4aa;
+      font-size: 3rem;
+      text-align: center;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      z-index: 1;
+      
+    }
+    
+    
+
+    /* ================= CARTA ================= */
+    .carta {
+      position: absolute;
+      top: 20px;
+      right: 80px;
+      cursor: pointer;
+      transition: all 0.8s ease;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .carta .frente {
+      background: none;
+      border: none;
+      box-shadow: none;
+      font-size: 4rem;
+    }
+
+    .texto-leer {
+      font-size: 14px;
+      color: #9cbdf6;
+      font-weight: bold;
+    }
+
+    .carta .contenido {
+      position: absolute;
+      inset: 0;
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      opacity: 0;
+      overflow-y: auto;
+      transition: opacity 0.6s;
+      width: 220px;
+      height: 150px;
+    }
+
+    .carta.abierta {
+      top: 50%;
+      right: 50%;
+      transform: translate(50%, -50%);
+      width: 70vw;
+      height: 70vh;
+    }
+
+    .carta.abierta .frente,
+    .carta.abierta .texto-leer {
+      display: none;
+    }
+
+    .carta.abierta .contenido {
+      opacity: 1;
+      width: 100%;
+      height: 100%;
+    }
+
+    .texto-final {
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.7;
+      color: #333;
+      font-size: 16px;
+    }
+
+    .texto-final p {
+      margin-bottom: 14px;
+    }
+
+    /* ================= VINILO ================= */
+    .vinilo-wrap {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      text-align: center;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .vinilo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      animation: girar 6s linear infinite;
+      overflow: hidden;
+      margin: 0 auto 4px;
+    }
+
+    .vinilo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .vinilo-texto {
+      font-size: 12px;
+      color: #f1c9cd;
+      font-weight: bold;
+    }
+
+    @keyframes girar {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ================= GATITO ================= */
+    .gatito {
+      position: absolute;
+      bottom: 20px;
+      right: 60px;
+      text-align: center;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .emoji-gato {
+      font-size: 3rem;
+    }
+
+    .texto-gato {
+      font-size: 12px;
+      color: white;
+      margin-top: 4px;
+    }
+
+    /* ================= MODAL ================= */
+    .modal-consuelo {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .consuelo-contenido {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      max-width: 320px;
+      text-align: center;
+      font-family: Georgia, serif;
+    }
+
+    .consuelo-contenido p {
+      margin-bottom: 10px;
+    }
+
+    .consuelo-contenido button {
+      margin-top: 10px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 6px;
+      background: #e63946;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+<body>
+
+  <h1>Feliz 14 de Febrero ❤️</h1>
+
+  <!-- CARTA -->
+  <div class="carta" onclick="this.classList.toggle('abierta')">
+    <div class="frente">💌</div>
+    <div class="texto-leer">Leer &lt;3</div>
+    <div class="contenido">
+      <div class="texto-final">
+        <p>¡Holis!</p>
+<p>No soy la mejor persona programando y me costó mucho aprender a hacer esto, pero quise hacerlo para darte una sorpresa linda, ya que no te gusta que gaste plata. Aun así, quiero aprender a amarte como te gustaría que te amen, darte detalles lindos y prestarte atención siempre.</p>
+<p>Es el primer San Valentín que pasamos juntos y quería hacer algo especial para vos que te demuestre lo mucho que me importás. Gracias por toda la felicidad que me das y por ser tan paciente y cariñoso conmigo.</p>
+<p>En verdad te amo muchísimo y me llena sumamente de alegría cada salida con vos, cada charla o cada vez que simplemente pasamos el rato. Sos un chico maravilloso y estoy sumamente enamorada de vos.</p>
+<p>Sé que quizás esto no sea mucho, pero espero que te guste casi tanto como vos me gustás a mí. Quiero pasar muchos 14 de febrero junto a vos, compartir más risas a tu lado, jugar más juegos que nos gusten y acostarnos a ver reels, escuchar música o hablar de chismes como dos viejas rancias.</p>
+<p><strong>Te amo, Danilo Simone &lt;3</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VINILO -->
+  <a href="https://music.apple.com/ar/playlist/pl.u-d2b05dYsLoDJj3Z" target="_blank">
+    <div class="vinilo-wrap">
+      <div class="vinilo">
+        <img src="vinilo.png" alt="Vinilo">
+      </div>
+      <div class="vinilo-texto">¡Escuchar! :3</div>
+    </div>
+  </a>
+
+  <!-- GATITO -->
+  <div class="gatito" onclick="mostrarConsuelo()">
+    <div class="emoji-gato">😿</div>
+    <div class="texto-gato">click aqui si te sientes triste</div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-consuelo" id="modalConsuelo">
+    <div class="consuelo-contenido">
+      <p id="fraseConsuelo"></p>
+      <button onclick="cerrarConsuelo()">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const frasesOriginales = [
+  "🌷 Está bien sentirse triste a veces.",
+  "💖 Sos muy amado, incluso cuando no lo sentís.",
+  "🐾 Estoy orgullosa de vos mi vida.",
+  "✨ Todo va a mejorar,o voy a hacer todo lo posible para que asi sea, te lo prometo.",
+  "🤍 Descansá, no tenés que ser fuerte todo el tiempo chiqui.",
+  "🌈 Después de lo gris, siempre vuelve el color y si no te pinto un cuadro.",
+  "Las cosas no siempre son faciles, pero siempre voy a estar para apoyarte💞",
+  "Gustavo deja de ser tan cagon,vos podes con todo >:v","Cuando tengas miedo solo llamame yo voy a estar ahi para ayudarte a superarlo💘"
+  , "💗Nunca olvides lo valioso que sos y si lo olvidas solo mira como brillan mis ojos de alegria al saber que sos mi novio","noob", "11 22647413, sabes que podes llamarme cualquier dia y en cualquier hora que siempre que me necesites ahi voy a estar ubu",
+  "jugemos algo asi te sentis mejor, si? u.u","imaginate a un sapo sentado fumandose un pucho","te quiero mucho, vos podes gordi", "deja la coca(ina)te hace mal nilo", "mi ojitos color sol hermoso te amo mucho", "no hay nada mas hermoso que pasar el tiempo con vos :3"
+
+];
+
+let frasesDisponibles = [...frasesOriginales];
+
+function mostrarConsuelo() {
+  if (frasesDisponibles.length === 0) {
+    frasesDisponibles = [...frasesOriginales]; // se reinicia cuando ya salieron todas
+  }
+
+  const indice = Math.floor(Math.random() * frasesDisponibles.length);
+  const frase = frasesDisponibles.splice(indice, 1)[0];
+
+  document.getElementById("fraseConsuelo").innerText = frase;
+  document.getElementById("modalConsuelo").style.display = "flex";
+}
+
+
+    function cerrarConsuelo() {
+      document.getElementById("modalConsuelo").style.display = "none";
+    }
+    
+  </script>
+  
+  <script>
+  function iniciarMusica() {
+    const audio = document.getElementById("musica");
+
+    audio.volume = 0.8;
+    audio.currentTime = 0;
+
+    audio.play().then(() => {
+      document.getElementById("btnMusica").style.display = "none";
+    }).catch(err => {
+      alert("El navegador bloqueó el audio. Tocá de nuevo ❤️");
+      console.log(err);
+    });
+  }
+
+</script>
+<div class="gatito-flores">
+  <img src="gatito.png" alt="Gatito con flores">
+</div>
+</body>
+</html>
